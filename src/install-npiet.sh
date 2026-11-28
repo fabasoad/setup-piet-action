@@ -57,11 +57,13 @@ main() {
     png_include="-I/c/msys64/mingw64/include"
     png_lib="-L/c/msys64/mingw64/lib -lpng"
     compiler="/c/msys64/mingw64/bin/gcc"
+    PATH="/c/msys64/mingw64/bin:${PATH}"
+    export PATH
   fi
 
   log_info "Compiling npiet ${input_version} from source..."
   # shellcheck disable=SC2086
-  "${compiler}" ${png_flags} ${png_include} -Wno-incompatible-pointer-types -o "${out_file}" "${src_file}" ${png_lib}
+  "${compiler}" ${png_flags} ${png_include} -Wno-incompatible-pointer-types -o "${out_file}" "${src_file}" ${png_lib} 2>&1
   log_info "Compiled successfully to ${out_file}"
 
   echo "${bin_path}" >> "$GITHUB_PATH"
